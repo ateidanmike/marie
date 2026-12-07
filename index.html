@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mary Nasimiyu Portfolio</title>
-<meta name="claude:search" content="A playful one-page portfolio for a Nairobi creative designer and social media strategist. Visitors browse project posters, slide a Strategy to Design dial, drag stickers around a mini poster board and write a WhatsApp note. Visitors can also flick through a stack of social posts like cards. It looks like a sunny street poster wall with torn paper strips, tape-label buttons, polaroid photos and kanga-style pattern borders. Also known as a designer portfolio, creative CV site or personal brand page.">
+<meta name="claude:search" content="A playful one-page portfolio for a Nairobi creative designer and social media strategist. Visitors browse project posters, slide a Strategy to Design dial, build a promo poster in a sticker studio with templates and their own text, and write a WhatsApp note. Visitors can also flick through a stack of social posts like cards. It looks like a sunny street poster wall with torn paper strips, tape-label buttons, polaroid photos and kanga-style pattern borders. Also known as a designer portfolio, creative CV site or personal brand page.">
 <meta name="description" content="Mary Nasimiyu is a Nairobi creative designer and social media strategist. Branding, social media content, content strategy, flyers, menus and signage for hospitality, agency and business clients.">
 <meta name="author" content="Mary Nasimiyu">
 <meta name="theme-color" content="#ffc83d">
@@ -214,11 +214,35 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 /* playground */
 .play{background:var(--cobalt);color:#fff}
 .play h2{color:#fff;margin-bottom:12px}.play .hand{color:#ffc83d}
-.board{position:relative;height:clamp(380px,48vw,520px);margin-top:24px;background:#f7f1e3;overflow:hidden;touch-action:none;box-shadow:0 14px 0 -6px rgba(0,0,0,.25)}
-.board .s{position:absolute;cursor:grab;user-select:none;font-family:"Archivo Black",sans-serif;line-height:1;padding:8px 14px;touch-action:none;transition:box-shadow .2s}
-.board .s:active{cursor:grabbing;box-shadow:0 10px 0 rgba(0,0,0,.2)}
-.board .s.c{border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;font-size:18px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.studio{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.desk{position:relative;aspect-ratio:4/3;background:#e9dfc8;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.5px);background-size:18px 18px;overflow:hidden;container-type:inline-size;touch-action:pan-y;box-shadow:0 14px 0 -6px rgba(0,0,0,.25)}
+.poster2{position:absolute;left:50%;top:50%;height:86%;aspect-ratio:4/5;transform:translate(-50%,-50%) rotate(-1deg);background:#ffc83d;background-size:cover;background-position:50% 20%;box-shadow:0 10px 0 -4px rgba(0,0,0,.25);z-index:1}
+.poster2::before,.poster2::after{content:"";position:absolute;top:-10px;width:70px;height:22px;background:rgba(231,217,180,.9)}
+.poster2::before{left:-14px;transform:rotate(-30deg)}.poster2::after{right:-14px;transform:rotate(30deg)}
+.desk .s{position:absolute;z-index:5;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font-family:"Archivo Black",sans-serif;font-size:calc(var(--f)*1cqw);line-height:1;padding:.28em .5em;white-space:nowrap;outline:none}
+.desk .s.c{border-radius:50%;width:4.4em;height:4.4em;padding:.4em;display:grid;place-items:center;text-align:center;white-space:normal;line-height:1.05}
+.desk .s.sel{outline:3px dashed #141210;outline-offset:5px}
+.desk .s:focus-visible{outline:3px solid #1f3fd6;outline-offset:5px}
+.desk .s.drag{cursor:grabbing;box-shadow:0 12px 0 rgba(0,0,0,.2)}
+.bin{position:absolute;right:10px;bottom:10px;z-index:3;width:clamp(54px,9cqw,76px);aspect-ratio:1;border-radius:50%;border:3px dashed #141210;display:grid;place-items:center;font:600 13px Archivo,sans-serif;color:#141210;background:rgba(255,255,255,.5);transition:transform .15s,background .15s;text-align:center;line-height:1.1}
+.bin.hot{background:#f2401d;color:#fff;transform:scale(1.15);border-style:solid}
+.panel{background:#f7f1e3;color:#151312;padding:20px;display:grid;gap:18px;box-shadow:0 14px 0 -6px rgba(0,0,0,.25)}
+.panel h3{font-size:17px;margin-bottom:8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #151312;cursor:pointer;background-size:cover;background-position:50% 20%}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #f7f1e3,0 0 0 6px #f2401d}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .tape{min-height:44px;font-size:15px}
+.addf{display:flex;gap:8px}
+.addf input{flex:1;min-width:0;min-height:44px;font:16px Archivo,sans-serif;padding:8px 12px;border:2px solid #151312;background:#fff;color:#151312}
+.sel-tools button:disabled{opacity:.4;cursor:not-allowed}
+.tip{font-size:14px;color:#5b5246;margin:0}
+.nudge{position:absolute;left:12px;right:12px;top:12px;z-index:9;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#141210;color:#fff;padding:12px 14px;font-weight:600;box-shadow:6px 6px 0 #f2401d;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.nudge a{color:#ffc83d}
+.nudge button{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#141210;font-size:18px;cursor:pointer}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.desk{aspect-ratio:3/4}.poster2{height:auto;width:64%}}
 /* contact */
 .contact{background:var(--chili);color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -259,7 +283,6 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 .card{transform:none!important}
 .chip{font-size:13px;padding:8px 10px}
 .col.l{align-items:stretch}.col.r{align-items:stretch}
-.board .s.c{width:86px;height:86px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -373,11 +396,23 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 
 <section class="band play" id="play">
  <div class="wrap">
-  <span class="hand">go on, make a mess</span>
-  <h2>Poster playground</h2>
-  <p>Drag the stickers around to build a promo poster. Shuffle for new colours.</p>
-  <div class="board" id="board" aria-label="Drag the stickers to arrange a poster"></div>
-  <div class="tools"><button class="tape ink" id="shuf">Shuffle colours</button><button class="tape" id="reset">Tidy up</button></div>
+  <span class="hand">go on, make a poster</span>
+  <h2>Poster studio</h2>
+  <p>Build a promo poster like Mary does. Drag stickers onto the poster, pick a background, try a template or write your own.</p>
+  <div class="studio">
+    <div class="desk" id="desk" aria-label="Poster desk. Select a sticker, then use arrow keys to move it, R to spin, plus or minus to resize, Delete to remove.">
+      <div class="poster2" id="poster"></div>
+      <div class="bin" id="bin" aria-hidden="true"><svg viewBox="0 0 24 24" width="45%" height="45%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div>
+    </div>
+    <div class="panel">
+      <div><h3>Poster background</h3><div class="sw" id="sw"></div></div>
+      <div><h3>Start from a template</h3><div class="row" id="tpl"></div></div>
+      <form class="addf" id="addf"><input id="addt" maxlength="20" placeholder="Karibu!" aria-label="Your sticker text"><button class="tape ink" type="submit">Add</button></form>
+      <div><h3>Selected sticker</h3><div class="row sel-tools"><button class="tape" id="spin" disabled>Spin</button><button class="tape" id="big" disabled>Bigger</button><button class="tape" id="small" disabled>Smaller</button><button class="tape" id="del" disabled>Delete</button></div></div>
+      <div class="row"><button class="tape" id="shuf">Shuffle colours</button><button class="tape" id="reset">Tidy up</button><button class="tape ink" id="save">Save as PNG</button></div>
+      <p class="tip">Double-tap a sticker to spin it, scroll or pinch to resize, and drag it to the bin in the corner to delete it.</p>
+    </div>
+  </div>
  </div>
 </section>
 
@@ -500,20 +535,92 @@ const certs=[["Social Media Marketing","HubSpot Academy"],["Content Marketing","
 $("#certs").innerHTML=certs.map(([a,b])=>`<button class="stk" type="button">${esc(a)}<small>${esc(b)}</small></button>`).join("");
 document.querySelectorAll(".stk").forEach(s=>s.addEventListener("click",()=>{s.classList.remove("wig");void s.offsetWidth;s.classList.add("wig")}));
 
-/* playground */
-const board=$("#board");
-const items=[["BIG",64,"r"],["SALE",44,"r"],["NEW MENU",30,"r"],["Fri 7pm",28,"r"],["50% off",0,"c"],["✺",70,"r"],["KAREN",26,"r"],["LAUNCH",40,"r"],["open now",0,"c"],["♥",56,"r"]];
-const pal=[["#f2401d","#fff"],["#1f3fd6","#fff"],["#ffc83d","#141210"],["#141210","#ffc83d"],["#2b7a4b","#fff"],["#f7a6c1","#141210"]];
+/* poster studio */
+const pal=[["#f2401d","#fff"],["#1f3fd6","#fff"],["#ffc83d","#141210"],["#141210","#ffc83d"],["#2b7a4b","#fff"],["#f7a6c1","#141210"],["#ffffff","#141210"]];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const place=()=>{seed=7;board.innerHTML=items.map(([t,fs,sh],i)=>`<div class="s ${sh==="c"?"c":""}" data-i="${i}" style="left:${4+(i%4)*24}%;top:${6+Math.floor(i/4)*30}%;${fs?`font-size:clamp(${Math.round(fs*.55)}px,${fs/14}vw,${fs}px);`:""}transform:rotate(${Math.round(rnd()*20-10)}deg)">${esc(t)}</div>`).join("");paint();const bw=board.clientWidth;board.querySelectorAll(".s").forEach(s=>{if(s.offsetLeft+s.offsetWidth>bw-8)s.style.left=Math.max(0,bw-s.offsetWidth-8)+"px"})};
-const paint=()=>board.querySelectorAll(".s").forEach(s=>{const p=pal[Math.floor(rnd()*pal.length)];s.style.background=p[0];s.style.color=p[1]});
-let drag=null,z=10;
-board.addEventListener("pointerdown",e=>{const s=e.target.closest(".s");if(!s)return;const r=s.getBoundingClientRect();drag={s,dx:e.clientX-r.left,dy:e.clientY-r.top};s.style.zIndex=++z;s.setPointerCapture(e.pointerId)});
-board.addEventListener("pointermove",e=>{if(!drag)return;const b=board.getBoundingClientRect(),s=drag.s;
-  const x=Math.max(0,Math.min(b.width-s.offsetWidth,e.clientX-b.left-drag.dx)),y=Math.max(0,Math.min(b.height-s.offsetHeight,e.clientY-b.top-drag.dy));
-  s.style.left=x+"px";s.style.top=y+"px"});
-const end=()=>{drag=null};board.addEventListener("pointerup",end);board.addEventListener("pointercancel",end);
-$("#shuf").addEventListener("click",paint);$("#reset").addEventListener("click",place);place();
+const desk=$("#desk"),poster=$("#poster"),bin=$("#bin");
+const bgs=[["Sunflower","#ffc83d"],["Chilli","#f2401d"],["Cobalt","#1f3fd6"],["Ink","#141210"],["Photo of Mary","img/mary-portrait.jpg"]];
+let bg=0;
+const setBg=i=>{bg=i;const v=bgs[i][1];poster.style.background=v.startsWith("#")?v:`linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.25)),url(${v}) 50% 20%/cover`;
+  document.querySelectorAll("#sw button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
+$("#sw").innerHTML=bgs.map(([n,v],i)=>`<button type="button" aria-label="${n}" title="${n}" style="background:${v.startsWith("#")?v:`url(${v}) 50% 20%/cover`}"></button>`).join("");
+document.querySelectorAll("#sw button").forEach((b,i)=>b.addEventListener("click",()=>{setBg(i);nudge()}));
+const pool=[["BIG",6],["SALE",4.5],["NEW MENU",3],["Fri 7pm",2.8],["50% off",2.2,1],["✺",5.5],["KAREN",2.8],["LAUNCH",3.6],["open now",2.2,1],["♥",4.5],["KARIBU",3.4],["★",4.5]];
+const tpls={"Menu night":{bg:3,s:[["NEW MENU",4.2,0,50,15,-4,0],["BIG",9,0,50,37,3,2],["FLAVOUR",4,0,50,56,-2,6],["Fri 7pm",3,0,30,74,-6,1],["KAREN",3,0,70,76,5,4],["open now",2,1,78,90,8,2]]},
+ "Flash sale":{bg:1,s:[["FLASH",5,0,50,13,-3,3],["SALE",9,0,50,33,2,2],["50% off",3,1,50,60,-8,6],["★",5,0,17,57,-12,2],["★",4,0,83,63,10,2],["TODAY ONLY",3,0,50,86,3,3]]},
+ "Event flyer":{bg:2,s:[["LIVE",6,0,30,12,-6,0],["18+",3,0,82,12,8,6],["SATURDAY",5,0,50,42,-3,2],["DJ + LIVE BAND",2.6,0,50,58,2,3],["Sat 9pm",2.6,0,30,76,-4,6],["400 KSH",2,1,74,82,8,0]]}};
+$("#tpl").innerHTML=Object.keys(tpls).map(k=>`<button class="tape" type="button">${k}</button>`).join("");
+let st=[],uid=0,sel=null,z=10;
+const geo=()=>{const d=desk.getBoundingClientRect(),p=poster.getBoundingClientRect();return{d,p}};
+const make=o=>({id:++uid,t:o.t,f:o.f,c:o.c?1:0,x:o.x,y:o.y,r:o.r||0,k:o.k||1,col:o.col??Math.floor(rnd()*pal.length),z:++z});
+const draw=()=>{desk.querySelectorAll(".s").forEach(e=>e.remove());
+  st.forEach(o=>{const e=document.createElement("div");e.className="s"+(o.c?" c":"")+(sel===o.id?" sel":"");e.dataset.id=o.id;e.tabIndex=0;e.textContent=o.t;
+    e.style.cssText=`--f:${o.f};left:${o.x}%;top:${o.y}%;z-index:${o.z};background:${pal[o.col][0]};color:${pal[o.col][1]};transform:translate(-50%,-50%) rotate(${o.r}deg) scale(${o.k})`;desk.appendChild(e)});
+  ["spin","big","small","del"].forEach(id=>$("#"+id).disabled=!sel)};
+const put=o=>{const e=desk.querySelector(`.s[data-id="${o.id}"]`);if(!e)return;e.style.left=o.x+"%";e.style.top=o.y+"%";e.style.zIndex=o.z;e.style.transform=`translate(-50%,-50%) rotate(${o.r}deg) scale(${o.k})`};
+const find=id=>st.find(o=>o.id===+id);
+const select=id=>{sel=id;desk.querySelectorAll(".s").forEach(e=>e.classList.toggle("sel",+e.dataset.id===id));["spin","big","small","del"].forEach(b=>$("#"+b).disabled=!sel)};
+const tidy=()=>{seed=7;const {d,p}=geo(),tall=d.height>d.width,spots=[];
+  const pl=(p.left-d.left)/d.width*100,pr=(p.right-d.left)/d.width*100,pt=(p.top-d.top)/d.height*100,pb=(p.bottom-d.top)/d.height*100;
+  if(!tall){for(let i=0;i<6;i++){const y=9+i*14.5;spots.push([pl/2,y],[pr+(100-pr)/2,y])}}
+  else{const tY=pt/2,bY=pb+(100-pb)/2,lX=pl/2,rX=pr+(100-pr)/2;[14,38,62,86].forEach(x=>spots.push([x,tY]));[14,38,62].forEach(x=>spots.push([x,bY]));[30,50,70].forEach(y=>spots.push([lX,y]));[34,62].forEach(y=>spots.push([rX,y]))}
+  st=pool.map(([t,f,c],i)=>make({t,f,c,x:spots[i][0],y:spots[i][1],r:Math.round(rnd()*24-12),k:tall?1.15:.9}));sel=null;setBg(0);draw();fit()};
+const fit=()=>{const d=desk.getBoundingClientRect();st.forEach(o=>{const e=desk.querySelector(`.s[data-id="${o.id}"]`);if(!e)return;const r=e.getBoundingClientRect(),m=6;
+  let dx=0,dy=0;if(r.left<d.left+m)dx=d.left+m-r.left;if(r.right>d.right-m)dx=d.right-m-r.right;if(r.top<d.top+m)dy=d.top+m-r.top;if(r.bottom>d.bottom-m)dy=d.bottom-m-r.bottom;
+  if(dx||dy){o.x+=dx/d.width*100;o.y+=dy/d.height*100;put(o)}})};
+const tplApply=name=>{const T=tpls[name],{d,p}=geo();setBg(T.bg);
+  st=T.s.map(([t,f,c,px,py,r,col])=>make({t,f,c,r,col,x:(p.left-d.left+px/100*p.width)/d.width*100,y:(p.top-d.top+py/100*p.height)/d.height*100,k:d.height>d.width?1.2:1}));sel=null;draw();nudge()};
+document.querySelectorAll("#tpl button").forEach(b=>b.addEventListener("click",()=>tplApply(b.textContent)));
+$("#addf").addEventListener("submit",e=>{e.preventDefault();const v=$("#addt").value.trim();if(!v)return;const {d,p}=geo();
+  const o=make({t:v.slice(0,20),f:3.4,x:(p.left+p.width/2-d.left)/d.width*100,y:(p.top+p.height/2-d.top)/d.height*100,r:Math.round(rnd()*16-8)});st.push(o);sel=o.id;draw();$("#addt").value="";nudge()});
+const act=fn=>{const o=find(sel);if(o){fn(o);put(o);nudge()}};
+const remove=id=>{st=st.filter(o=>o.id!==id);if(sel===id)sel=null;draw()};
+$("#spin").addEventListener("click",()=>act(o=>o.r+=15));
+$("#big").addEventListener("click",()=>act(o=>o.k=Math.min(3,o.k*1.15)));
+$("#small").addEventListener("click",()=>act(o=>o.k=Math.max(.4,o.k/1.15)));
+$("#del").addEventListener("click",()=>{if(sel)remove(sel)});
+$("#shuf").addEventListener("click",()=>{st.forEach(o=>o.col=Math.floor(Math.random()*pal.length));draw();nudge()});
+$("#reset").addEventListener("click",tidy);
+/* drag, double-tap, pinch, wheel */
+const ptr=new Map();let drag=null,pinch=null,lastTap={id:0,t:0};
+const inBin=(x,y)=>{const b=bin.getBoundingClientRect();return x>b.left-10&&x<b.right+10&&y>b.top-10&&y<b.bottom+10};
+desk.addEventListener("pointerdown",e=>{const el=e.target.closest(".s");if(!el)return;const o=find(el.dataset.id);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});el.setPointerCapture(e.pointerId);
+  if(ptr.size===2&&drag){const [a,b]=[...ptr.values()];pinch={o:drag.o,d0:Math.hypot(a.x-b.x,a.y-b.y),k0:drag.o.k};drag.moved=true;return}
+  o.z=++z;select(o.id);put(o);const r=el.getBoundingClientRect();drag={o,el,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2),sx:e.clientX,sy:e.clientY,moved:false};el.classList.add("drag")});
+desk.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptr.size===2){const [a,b]=[...ptr.values()];pinch.o.k=Math.max(.4,Math.min(3,pinch.k0*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d0));put(pinch.o);return}
+  if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>4)drag.moved=true;const d=desk.getBoundingClientRect();
+  drag.o.x=Math.max(0,Math.min(100,(e.clientX-drag.ox-d.left)/d.width*100));drag.o.y=Math.max(0,Math.min(100,(e.clientY-drag.oy-d.top)/d.height*100));put(drag.o);bin.classList.toggle("hot",inBin(e.clientX,e.clientY))});
+const upS=e=>{ptr.delete(e.pointerId);if(pinch){if(ptr.size<2)pinch=null;if(ptr.size===0&&drag){drag.el.classList.remove("drag");drag=null}return}
+  if(!drag)return;drag.el.classList.remove("drag");bin.classList.remove("hot");const o=drag.o;
+  if(drag.moved&&inBin(e.clientX,e.clientY)){remove(o.id);nudge()}
+  else if(!drag.moved){const now=Date.now();if(lastTap.id===o.id&&now-lastTap.t<350){o.r+=15;put(o);lastTap={id:0,t:0}}else lastTap={id:o.id,t:now}}
+  else nudge();drag=null};
+desk.addEventListener("pointerup",upS);desk.addEventListener("pointercancel",upS);
+desk.addEventListener("wheel",e=>{const el=e.target.closest(".s");if(!el)return;e.preventDefault();const o=find(el.dataset.id);o.k=Math.max(.4,Math.min(3,o.k*(e.deltaY<0?1.08:.92)));select(o.id);put(o)},{passive:false});
+desk.addEventListener("focusin",e=>{const el=e.target.closest(".s");if(el)select(+el.dataset.id)});
+desk.addEventListener("keydown",e=>{const o=find(sel);if(!o)return;const m={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];
+  if(m){e.preventDefault();o.x=Math.max(0,Math.min(100,o.x+m[0]));o.y=Math.max(0,Math.min(100,o.y+m[1]));put(o)}
+  else if(e.key==="r"||e.key==="R"){o.r+=15;put(o)}else if(e.key==="+"||e.key==="="){o.k=Math.min(3,o.k*1.15);put(o)}else if(e.key==="-"){o.k=Math.max(.4,o.k/1.15);put(o)}
+  else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();remove(o.id);desk.focus()}});
+/* nudge */
+let acts=0,nudged=false;
+const nudge=()=>{if(nudged||++acts<6)return;nudged=true;const n=document.createElement("div");n.className="nudge";n.setAttribute("role","status");
+  n.innerHTML='<span>Like it? Imagine what Mary makes for real.</span><a href="#contact">Talk to Mary →</a><button type="button" aria-label="Close">×</button>';
+  desk.appendChild(n);n.querySelector("button").addEventListener("click",()=>n.remove())};
+/* save as png */
+$("#save").addEventListener("click",async()=>{try{await document.fonts.ready}catch(_){}
+  const p=poster.getBoundingClientRect(),W=1200,k=W/p.width,H=Math.round(p.height*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  const v=bgs[bg][1];
+  if(v.startsWith("#")){g.fillStyle=v;g.fillRect(0,0,W,H)}else{const im=new Image();im.src=v;await new Promise(r=>{im.onload=r;im.onerror=r});
+    const s2=Math.max(W/im.width,H/im.height)||1;g.drawImage(im,(W-im.width*s2)/2,(H-im.height*s2)*.2,im.width*s2,im.height*s2);g.fillStyle="rgba(0,0,0,.18)";g.fillRect(0,0,W,H)}
+  [...st].sort((a,b)=>a.z-b.z).forEach(o=>{const el=desk.querySelector(`.s[data-id="${o.id}"]`);if(!el)return;const r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,fs=parseFloat(getComputedStyle(el).fontSize);
+    g.save();g.translate((r.left+r.width/2-p.left)*k,(r.top+r.height/2-p.top)*k);g.rotate(o.r*Math.PI/180);g.scale(o.k*k,o.k*k);g.fillStyle=pal[o.col][0];
+    if(o.c){g.beginPath();g.arc(0,0,w/2,0,Math.PI*2);g.fill()}else g.fillRect(-w/2,-h/2,w,h);
+    g.fillStyle=pal[o.col][1];g.font=`${fs}px "Archivo Black", sans-serif`;g.textAlign="center";g.textBaseline="middle";
+    const lines=o.c?o.t.split(" "):[o.t];lines.forEach((l,i)=>g.fillText(l,0,(i-(lines.length-1)/2)*fs*1.05));g.restore()});
+  cv.toBlob(b=>{if(!b)return;const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-poster-by-mary-studio.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)},"image/png")});
+requestAnimationFrame(tidy);
 
 /* interactions */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
