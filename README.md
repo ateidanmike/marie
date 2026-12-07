@@ -12,6 +12,6 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
 
 ## Before going live
 
-- Change `og-image.jpg` in the `og:image` and `twitter:image` tags to the full URL, such as `https://example.com/og-image.jpg`, so link previews show the picture.
+- Hosted on Vercel at https://www.marynasimiyu.co.ke. The canonical, `og:url`, `og:image` and `twitter:image` tags point there, so update them if the domain changes.
 - Replace the Wakanet Farming posts: they still say "Lorem ipsum" in the contact bar.
 - Swap the screenshot crops in `img/work/` for full-size exports where possible.
