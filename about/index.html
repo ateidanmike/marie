@@ -93,7 +93,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
 .pola img{aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%}
 .pola figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#222;font:22px "Gochi Hand",cursive}
 .pola::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;transform:translateX(-50%) rotate(-5deg);background:color-mix(in srgb,var(--tape) 85%,transparent)}
-.herofoot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;max-width:1240px;margin:28px auto 0;padding:0 max(5vw,16px)}
+.herofoot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:24px;max-width:1240px;margin:28px auto 0;padding:0 max(5vw,16px)}
 .herofoot p{font-size:clamp(17px,1.6vw,21px);font-weight:600;margin:0}
 .herofoot .hand{display:block;color:var(--chili);margin-bottom:6px}
 .badge{width:150px;height:150px;position:relative;display:block;text-decoration:none}
@@ -341,7 +341,7 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
 .strip{margin:-.3em 0 0}
 .pola{position:relative;left:auto;top:auto;margin:-10px auto 0;transform:rotate(4deg);width:62%}
 .pola:hover{transform:rotate(-2deg)}
-.herofoot{grid-template-columns:minmax(0,1fr)}.badge{justify-self:end;width:120px;height:120px;margin-top:-20px}
+.herofoot{grid-template-columns:minmax(0,1fr) auto}.herofoot p{grid-column:1/-1}.cvbtn{align-self:center}.badge{justify-self:end;width:120px;height:120px;margin-top:-20px}
 .grid,.tix,.ab,.cgrid{grid-template-columns:minmax(0,1fr)}
 .card{transform:none!important}
 .chip{font-size:13px;padding:8px 10px}
@@ -365,6 +365,7 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
     <a class="tape" href="#focus">Focus</a>
     <a class="tape" href="#about">About</a>
     <a class="tape" href="#play">Play</a>
+    <a class="tape" href="../Mary-Nasimiyu-CV.pdf" download>CV</a>
     <a class="tape ink" href="#contact">Say hi</a>
   </div>
 </nav>
@@ -376,6 +377,7 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
   <div class="name two" id="n2" aria-hidden="true">NASIMIYU</div>
   <div class="herofoot">
     <p><span class="hand">designer + strategist, Nairobi</span>I make brands look good on the feed, on the menu and on the wall: branding, social content, flyers, signage and campaign creatives that actually fit the brief. <span style="color:var(--muted);font-weight:400">(Psst, click around up here.)</span></p>
+    <a class="tape ink cvbtn" href="../Mary-Nasimiyu-CV.pdf" download>Download CV ↓</a>
     <a class="badge" href="#contact" aria-label="Open for new briefs, go to contact">
       <svg viewBox="0 0 160 160" aria-hidden="true"><defs><path id="cp" d="M80,80 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
         <path fill="#ffc83d" stroke="#141210" stroke-width="2.5" stroke-linejoin="round" d="M80.0,2.0 L89.0,11.6 L100.2,4.7 L106.4,16.3 L119.0,12.5 L122.0,25.3 L135.2,24.8 L134.7,38.0 L147.5,41.0 L143.7,53.6 L155.3,59.8 L148.4,71.0 L158.0,80.0 L148.4,89.0 L155.3,100.2 L143.7,106.4 L147.5,119.0 L134.7,122.0 L135.2,135.2 L122.0,134.7 L119.0,147.5 L106.4,143.7 L100.2,155.3 L89.0,148.4 L80.0,158.0 L71.0,148.4 L59.8,155.3 L53.6,143.7 L41.0,147.5 L38.0,134.7 L24.8,135.2 L25.3,122.0 L12.5,119.0 L16.3,106.4 L4.7,100.2 L11.6,89.0 L2.0,80.0 L11.6,71.0 L4.7,59.8 L16.3,53.6 L12.5,41.0 L25.3,38.0 L24.8,24.8 L38.0,25.3 L41.0,12.5 L53.6,16.3 L59.8,4.7 L71.0,11.6Z"/>
@@ -497,7 +499,7 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
   <div>
     <span class="hand" style="color:var(--chili)">the person behind the posters</span>
     <h2>Hi, I'm Mary</h2>
-    <button class="sharemini share" type="button" data-path="about/" style="margin:-8px 0 14px">Copy link to this page</button>
+    <div class="row" style="margin:-6px 0 16px;align-items:center"><a class="tape ink" href="../Mary-Nasimiyu-CV.pdf" download>Download CV (PDF) ↓</a><button class="sharemini share" type="button" data-path="about/" style="margin:0">Copy link to this page</button></div>
     <p class="big">A graphic designer from Nairobi with a background in branding, social media content and promotional design for hospitality and agency clients.</p>
     <p>I take a marketing idea from concept to a finished, on-brand design, and keep several projects moving at once without missing deadlines. I work closely with management and marketing teams so the final output fits what they need. Lately that includes real estate, with content strategy for a land company, and I want to do more of it: brochures, banners, signage and social content that help property launches stand out online and in print.</p>
     <p>Tools: Photoshop, Illustrator, InDesign, Canva and CapCut for reels.</p>
@@ -548,6 +550,7 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
     <p class="facts">Nairobi, Kenya · <span>0715 485 544</span> · <span>nasimiyumr@gmail.com</span></p>
     <div class="reach">
       <a class="tape" href="mailto:nasimiyumr@gmail.com">Email me</a>
+      <a class="tape" href="../Mary-Nasimiyu-CV.pdf" download>Download CV</a>
       <a class="tape" href="https://www.linkedin.com/in/mary-nasimiyu-2b8874379/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="tape" href="https://instagram.com/designedby_marie" target="_blank" rel="noopener">Instagram</a>
       <a class="tape" href="tel:+254715485544">Call</a>

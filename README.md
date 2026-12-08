@@ -22,3 +22,9 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
 - They are generated from `index.html`. After any change to `index.html`, run `python3 scripts/build_pages.py` and commit the result.
 - `sitemap.xml` lists every page for Google. Add new pages there and update `lastmod`. `robots.txt` points to it.
 - The "Copy link" buttons copy the https://www.marynasimiyu.co.ke/ address of each page.
+
+## CV
+
+- `Mary-Nasimiyu-CV.pdf` is the downloadable CV, linked from the header, nav, About and contact sections.
+- Edit `cv/cv.html`, then rebuild the PDF with headless Chrome:
+  `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=Mary-Nasimiyu-CV.pdf cv/cv.html`
