@@ -20,4 +20,5 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
 
 - `/work/`, `/about/` and `/case-studies/jishikie-254/` show only that section, plus contact. Each has its own title and link preview.
 - They are generated from `index.html`. After any change to `index.html`, run `python3 scripts/build_pages.py` and commit the result.
+- `sitemap.xml` lists every page for Google. Add new pages there and update `lastmod`. `robots.txt` points to it.
 - The "Copy link" buttons copy the https://www.marynasimiyu.co.ke/ address of each page.
