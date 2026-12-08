@@ -328,8 +328,6 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 .case[data-open] .cteaser{border-style:solid}
 .sharemini{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 14px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 14px Archivo,sans-serif;cursor:pointer}
 .share.done{background:#2b7a4b;color:#fff;border-color:#2b7a4b}
-.vbar{position:relative;z-index:21;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px);background:#141210;color:#fff7df;font-weight:600}
-.vbar a{color:#ffc83d}
 html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,html[data-view] section.hidev{display:none}
 @media(max-width:720px){.cteaser{grid-template-columns:minmax(0,1fr)}.ctools{justify-content:flex-start}}
 /* narrow */
@@ -355,7 +353,6 @@ html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<div class="vbar" id="vbar" hidden><span id="vtitle"></span><a href="../.././" id="vhome">See the full portfolio →</a></div>
 <button class="top" id="toTop" aria-label="Back to top">↑</button>
 
 <nav aria-label="Main">
@@ -797,9 +794,8 @@ const hashView=(location.hash.match(/^#page-(work|about|jishikie-254)$/)||[])[1]
 const view=document.documentElement.dataset.view||hashView;
 if(view&&VIEWS[view]){const V=VIEWS[view],root=document.documentElement;root.dataset.view=view;
   document.querySelectorAll("body>section").forEach(sec=>sec.classList.toggle("hidev",!V.keep.includes(sec.id)));
-  $("#vbar").hidden=false;$("#vtitle").textContent=V.t;if(view==="jishikie-254")setCase(true);
-  const home=ROOT||"./";$("#vhome").href=home;
-  if(!root.dataset.view||hashView){$("#vhome").addEventListener("click",e=>{e.preventDefault();location.hash="";location.reload()})}
+  if(view==="jishikie-254")setCase(true);
+  const home=ROOT||"./";
   document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const id=a.getAttribute("href").slice(1),sec=document.getElementById(id);
     if((sec&&sec.classList.contains("hidev"))||id==="top"){if(hashView)a.addEventListener("click",e=>{e.preventDefault();location.hash=id;location.reload()});else a.href=home+"#"+id}});
   scrollTo(0,0)}
