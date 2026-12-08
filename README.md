@@ -15,3 +15,9 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
 - Hosted on Vercel at https://www.marynasimiyu.co.ke. The canonical, `og:url`, `og:image` and `twitter:image` tags point there, so update them if the domain changes.
 - Replace the Wakanet Farming posts: they still say "Lorem ipsum" in the contact bar.
 - Swap the screenshot crops in `img/work/` for full-size exports where possible.
+
+## Shareable pages
+
+- `/work/`, `/about/` and `/case-studies/jishikie-254/` show only that section, plus contact. Each has its own title and link preview.
+- They are generated from `index.html`. After any change to `index.html`, run `python3 scripts/build_pages.py` and commit the result.
+- The "Copy link" buttons copy the https://www.marynasimiyu.co.ke/ address of each page.

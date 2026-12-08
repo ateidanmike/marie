@@ -317,6 +317,21 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 .cta2{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,4vw,44px)}
 @media(max-width:900px){.pills{grid-template-columns:repeat(2,minmax(0,1fr))}.pills .pill:last-child{grid-column:1/-1}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.strip2{grid-template-columns:repeat(3,minmax(0,1fr))}.cgrid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.chead{grid-template-columns:minmax(0,1fr)}.clogo{order:-1}.route{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0}.route::before{left:15px;right:auto;top:10px;bottom:10px;border-top:0;border-left:4px dashed #ffb38f}.stop{text-align:left;padding:0 0 0 48px}.stop::before{left:15px;top:0}.pills{grid-template-columns:minmax(0,1fr)}.facts2{grid-template-columns:minmax(0,1fr)}}
+/* collapsible case + views */
+.cteaser{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:rgba(255,255,255,.08);padding:16px;border:2px dashed rgba(255,255,255,.35)}
+.minis{display:flex}
+.minis img{width:58px;aspect-ratio:9/16;object-fit:cover;border:3px solid #fff;border-radius:8px;margin-left:-14px;transform:rotate(-6deg)}
+.minis img:first-child{margin-left:0}.minis img:nth-child(2){transform:rotate(3deg)}.minis img:nth-child(3){transform:rotate(8deg)}
+.cteaser p{margin:0;color:#dff3e6}
+.ctools{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cbody{margin-top:clamp(28px,4vw,48px)}
+.case[data-open] .cteaser{border-style:solid}
+.sharemini{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 14px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 14px Archivo,sans-serif;cursor:pointer}
+.share.done{background:#2b7a4b;color:#fff;border-color:#2b7a4b}
+.vbar{position:relative;z-index:21;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px);background:#141210;color:#fff7df;font-weight:600}
+.vbar a{color:#ffc83d}
+html[data-view] .hero,html[data-view] .kanga,html[data-view] main>section.hidev,html[data-view] section.hidev{display:none}
+@media(max-width:720px){.cteaser{grid-template-columns:minmax(0,1fr)}.ctools{justify-content:flex-start}}
 /* narrow */
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.stack2{max-width:460px;width:100%;margin:0 auto}.fgrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ring{grid-column:1/-1;grid-row:1;width:min(340px,80%);justify-self:center}.dial{grid-column:1/-1;grid-row:2}.col .chip{margin-inline:0!important}}
 
@@ -340,6 +355,7 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
+<div class="vbar" id="vbar" hidden><span id="vtitle"></span><a href="./" id="vhome">See the full portfolio →</a></div>
 <button class="top" id="toTop" aria-label="Back to top">↑</button>
 
 <nav aria-label="Main">
@@ -377,7 +393,7 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
 <section class="band work torn" id="work">
  <div class="wrap">
   <div class="head">
-    <div><span class="hand">stuff I've made</span><h2>Work</h2></div>
+    <div><span class="hand">stuff I've made</span><h2>Work</h2><button class="sharemini share" type="button" data-path="work/">Copy link to this page</button></div>
     <div class="filters" role="group" aria-label="Filter work">
       <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="social">Social media</button><button aria-pressed="false" data-f="brand">Branding</button><button aria-pressed="false" data-f="print">Events &amp; print</button>
     </div>
@@ -400,6 +416,12 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
     <div><b>Channels</b>TikTok and Instagram</div>
     <div><b>My role</b>Content strategy and social content</div>
   </div>
+  <div class="cteaser">
+    <div class="minis" aria-hidden="true"><img src="media/jishikie/search-online.jpg" alt=""><img src="media/jishikie/title-deed.jpg" alt=""><img src="media/jishikie/green-card-when.jpg" alt=""></div>
+    <p>Five content pillars, a five-part explainer video series and the route from a scroll to a site visit.</p>
+    <div class="ctools"><button class="tape ink" type="button" id="ctog" aria-expanded="false" aria-controls="cbody">Open the case study ▾</button><button class="tape share" type="button" data-path="case-studies/jishikie-254/">Copy link</button></div>
+  </div>
+  <div class="cbody" id="cbody" hidden>
   <div class="cgrid2">
     <div class="cbox"><h3>The challenge</h3><p>Land is the biggest purchase most families make, and buyers worry about fake title deeds and plots sold twice. Nobody buys a plot from an ad. They buy from someone they trust, after they've stood on the land.</p></div>
     <div class="cbox"><h3>The strategy</h3><p>Answer the questions buyers are scared to ask, on camera, with the same friendly face every time. Back every answer with proof (title deeds, site visits, sold-out phases) and end every post with one easy next step: book a site visit.</p></div>
@@ -436,6 +458,7 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
     <div><h3>Highlights as an always-on FAQ</h3><p style="color:#dff3e6">Instagram highlights work as a self-serve sales desk, so a curious buyer finds every answer without sending a DM.</p>
       <div class="hl"><span>Title deeds</span><span>Site visits</span><span>FAQs</span><span>Projects</span><span>Contact</span><span>Locations</span><span>Pricing</span></div>
       <div class="cta2"><a class="tape" href="https://www.tiktok.com/@jishikie254" target="_blank" rel="noopener">See it on TikTok</a><a class="tape" href="https://www.instagram.com/jishikie_254/" target="_blank" rel="noopener">See it on Instagram</a><a class="tape ink" href="#contact">Plan content like this</a></div></div>
+  </div>
   </div>
  </div>
 </section>
@@ -477,6 +500,7 @@ footer{background:var(--dark);color:#d8ccb0;padding:22px max(5vw,16px);display:f
   <div>
     <span class="hand" style="color:var(--chili)">the person behind the posters</span>
     <h2>Hi, I'm Mary</h2>
+    <button class="sharemini share" type="button" data-path="about/" style="margin:-8px 0 14px">Copy link to this page</button>
     <p class="big">A graphic designer from Nairobi with a background in branding, social media content and promotional design for hospitality and agency clients.</p>
     <p>I take a marketing idea from concept to a finished, on-brand design, and keep several projects moving at once without missing deadlines. I work closely with management and marketing teams so the final output fits what they need. Lately that includes real estate, with content strategy for a land company, and I want to do more of it: brochures, banners, signage and social content that help property launches stand out online and in print.</p>
     <p>Tools: Photoshop, Illustrator, InDesign, Canva and CapCut for reels.</p>
@@ -556,7 +580,8 @@ const words=["Branding","Social media content","Content strategy","Menus & signa
 $("#marq").innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join("");
 
 /* work */
-const P=(n,c)=>Array.from({length:c},(_,i)=>`img/work/${n}-${i+1}.jpg`);
+const ROOT=document.documentElement.dataset.root||"";
+const P=(n,c)=>Array.from({length:c},(_,i)=>`${ROOT}img/work/${n}-${i+1}.jpg`);
 const work=[
  {k:"social brand",t:"Wakanet Farming Solutions",d:"Farm supplies campaign",wide:1,bg:"#1f5c2a",tags:["Social campaign","Photo compositing"],imgs:P("wakanet-farm",4),
   body:"A social series for a farm supplies brand selling seeds, fertilizer and animal feed. Every post pairs a friendly farmer with the product, under the same green contact bar.",pts:["Four-post series built on one consistent layout","Product bags composited into farm and livestock scenes","Benefit headline plus a short supporting line on every post","Brand greens carried from logo to footer"]},
@@ -574,7 +599,7 @@ const work=[
   body:"Content for an advertising and marketing agency that teaches as it sells: swipeable carousels that break down how Kenyan marketing works, next to the client work that proves it.",
   pillars:["Campaign breakdowns","Kenyan celebrity marketing","Planning guides like the Q4 countdown","Content playbooks and brand audits","Client work"],
   pts:["Educational carousel series with a recognisable cream, black and orange system","Hand-drawn circle highlights and swipe cues that pull people through each carousel","Seasonal planning posts timed to the Q4 and Black Friday rush","Client creatives such as the Jade Empire campaign","Posters, flyers and branding for agency clients across many brand styles"]},
- {k:"print social",t:"Midnight Madness",d:"Saturday party flyer, Freetown Hotel",bg:"#3a0f52",tags:["Event flyer","Nightlife"],imgs:["img/work/midnight-madness.jpg"],
+ {k:"print social",t:"Midnight Madness",d:"Saturday party flyer, Freetown Hotel",bg:"#3a0f52",tags:["Event flyer","Nightlife"],imgs:[ROOT+"img/work/midnight-madness.jpg"],
   body:"An event flyer for a Saturday night party at Freetown Hotel and Apartments.",pts:["Moody purple photo treatment with gold chess pieces and dice","Entry price, DJs and date in a clear order","Age and alcohol notices worked into the layout"]},
  {k:"print social",t:"Ohangla Nights",d:"Live band flyers for Sori Karungu venues",bg:"#c99a06",tags:["Event flyers","Live music"],imgs:P("ohangla",3),
   body:"A run of flyers for Ohangla live band nights with Javan Mac Ajudo at Lobby Waterfront Resort and Windstage Club in Sori Karungu.",pts:["One flyer system reused across venues, dates and artist photos","Big stacked type and gold chess pieces for a premium night-out feel","Entry fee, date badge and venue in a clear order","Age and alcohol notices kept legible on every version"]}
@@ -652,7 +677,7 @@ document.querySelectorAll(".stk").forEach(s=>s.addEventListener("click",()=>{s.c
 const pal=[["#f2401d","#fff"],["#1f3fd6","#fff"],["#ffc83d","#141210"],["#141210","#ffc83d"],["#2b7a4b","#fff"],["#f7a6c1","#141210"],["#ffffff","#141210"]];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const desk=$("#desk"),poster=$("#poster"),bin=$("#bin");
-const bgs=[["Sunflower","#ffc83d"],["Chilli","#f2401d"],["Cobalt","#1f3fd6"],["Ink","#141210"],["Photo of Mary","img/mary-portrait.jpg"]];
+const bgs=[["Sunflower","#ffc83d"],["Chilli","#f2401d"],["Cobalt","#1f3fd6"],["Ink","#141210"],["Photo of Mary",ROOT+"img/mary-portrait.jpg"]];
 let bg=0;
 const setBg=i=>{bg=i;const v=bgs[i][1];poster.style.background=v.startsWith("#")?v:`linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.25)),url(${v}) 50% 20%/cover`;
   document.querySelectorAll("#sw button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
@@ -756,6 +781,28 @@ hero.addEventListener("click",e=>{if(reduce||e.target.closest("a,button,.name sp
   const st=document.createElement("span");st.className="stamp";st.textContent=stamps[Math.floor(Math.random()*stamps.length)];
   st.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;background:${p[0]};color:${p[1]};--r:${Math.round(Math.random()*30-15)}deg`;
   hero.appendChild(st);setTimeout(()=>st.remove(),1150)});
+
+/* collapsible case study */
+const caseSec=$("#case"),cbody=$("#cbody"),ctog=$("#ctog");
+const setCase=o=>{cbody.hidden=!o;ctog.setAttribute("aria-expanded",o);ctog.textContent=o?"Close the case study ▴":"Open the case study ▾";caseSec.toggleAttribute("data-open",o)};
+ctog.addEventListener("click",()=>{const o=cbody.hidden;setCase(o);if(!o)caseSec.scrollIntoView({behavior:reduce?"auto":"smooth"})});
+/* share links */
+const SITE="https://www.marynasimiyu.co.ke/";
+document.querySelectorAll(".share").forEach(b=>{const lbl=b.textContent;b.addEventListener("click",async()=>{const url=SITE+b.dataset.path;
+  try{await navigator.clipboard.writeText(url);b.textContent="Link copied!"}catch(_){b.textContent=url}
+  b.classList.add("done");setTimeout(()=>{b.textContent=lbl;b.classList.remove("done")},2500)})});
+/* single-page views: /work/, /about/, /case-studies/jishikie-254/ (or #page-work etc in preview) */
+const VIEWS={work:{keep:["work","contact"],t:"Mary Nasimiyu, work"},about:{keep:["about","exp","contact"],t:"Mary Nasimiyu, about"},"jishikie-254":{keep:["case","contact"],t:"Case study: Jishikie 254"}};
+const hashView=(location.hash.match(/^#page-(work|about|jishikie-254)$/)||[])[1];
+const view=document.documentElement.dataset.view||hashView;
+if(view&&VIEWS[view]){const V=VIEWS[view],root=document.documentElement;root.dataset.view=view;
+  document.querySelectorAll("body>section").forEach(sec=>sec.classList.toggle("hidev",!V.keep.includes(sec.id)));
+  $("#vbar").hidden=false;$("#vtitle").textContent=V.t;if(view==="jishikie-254")setCase(true);
+  const home=ROOT||"./";$("#vhome").href=home;
+  if(!root.dataset.view||hashView){$("#vhome").addEventListener("click",e=>{e.preventDefault();location.hash="";location.reload()})}
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const id=a.getAttribute("href").slice(1),sec=document.getElementById(id);
+    if((sec&&sec.classList.contains("hidev"))||id==="top"){if(hashView)a.addEventListener("click",e=>{e.preventDefault();location.hash=id;location.reload()});else a.href=home+"#"+id}});
+  scrollTo(0,0)}
 
 /* contact */
 const txt=$("#txt"),wa=$("#wa");
